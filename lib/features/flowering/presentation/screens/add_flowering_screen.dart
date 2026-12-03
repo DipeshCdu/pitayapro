@@ -146,9 +146,16 @@ class _AddFloweringScreenState extends ConsumerState<AddFloweringScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.primaryDark,
         elevation: 0,
+       // ✅ BULLETPROOF BACK BUTTON
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () => context.pop(),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop(); // Goes back normally if there is a history
+            } else {
+              context.go('/flowering'); // Forces navigation to the list if stack is empty
+            }
+          },
         ),
         title: const Text(
           'Add Flowering Event',

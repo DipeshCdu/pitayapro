@@ -88,6 +88,16 @@ class _EditFarmScreenState extends ConsumerState<EditFarmScreen> {
         backgroundColor: AppColors.primaryDark,
         foregroundColor: Colors.white,
         title: const Text('Edit farm'),
+ leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop(); // Goes back normally if there is a history
+            } else {
+              context.go('/my-farm'); // Forces navigation to dashboard if stack is empty
+            }
+          },
+        ),
       ),
       body: farmAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),

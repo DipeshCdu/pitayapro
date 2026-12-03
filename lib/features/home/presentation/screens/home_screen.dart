@@ -212,12 +212,7 @@ class HomeScreen extends ConsumerWidget {
         'color': Colors.green,
         'route': '/my-farm',
       },
-      {
-        'icon': Icons.local_florist,
-        'label': 'Flowering',
-        'color': Colors.pink,
-        'route': '/flowering',
-      },
+      
       {
         'icon': Icons.grass,
         'label': 'Inputs',

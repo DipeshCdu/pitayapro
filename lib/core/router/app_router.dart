@@ -39,6 +39,10 @@ import '../../features/pruning/presentation/screens/pruning_list_screen.dart';
 import '../../features/pruning/presentation/screens/add_pruning_screen.dart';
 import '../../features/pruning/presentation/screens/pruning_detail_screen.dart';
 
+
+import '../../features/pests/presentation/screens/pest_list_screen.dart';
+import '../../features/pests/presentation/screens/add_pest_screen.dart';
+
 final appRouterProvider = Provider<GoRouter>((ref) {
   final auth = ref.watch(authNotifierProvider);
 
@@ -64,6 +68,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/login', builder: (c, s) => const LoginScreen()),
       GoRoute(path: '/register', builder: (c, s) => const RegisterScreen()),
       GoRoute(path: '/home', builder: (c, s) => const HomeScreen()),
+          GoRoute(
+  path: '/my-farm/create',
+  builder: (c, s) => const CreateFarmScreen(),
+),
+
 
       // My Farm Routes
       GoRoute(path: '/my-farm', builder: (c, s) => const FarmDashboardScreen()),
@@ -117,6 +126,8 @@ GoRoute(
         path: '/soil-tests/:id',
         builder: (c, s) => SoilTestDetailScreen(recordId: s.pathParameters['id']!),
       ),
+      GoRoute(path: '/pests', builder: (c, s) => const PestListScreen()),
+      GoRoute(path: '/pests/add', builder: (c, s) => const AddPestScreen()),
 
       // Insights & Pruning Routes
       GoRoute(path: '/insights', builder: (c, s) => const InsightsScreen()),
